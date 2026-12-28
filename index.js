@@ -72,12 +72,12 @@ app.get("/", (req, res) => {
   res.send("Hello World from PH..");
 });
 
-// // Create Group
-// app.post("/groups", verifyToken, async (req, res) => {
-//   const data = req.body;
-//   const result = await groupCollection.insertOne(data);
-//   res.send(result);
-// });
+// Create Group
+app.post("/groups", verifyToken, async (req, res) => {
+  const data = req.body;
+  const result = await groupCollection.insertOne(data);
+  res.send(result);
+});
 
 // // Get All Groups
 // app.get("/groups", async (req, res) => {
