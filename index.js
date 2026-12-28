@@ -79,20 +79,20 @@ app.post("/groups", verifyToken, async (req, res) => {
   res.send(result);
 });
 
-// // Get All Groups
-// app.get("/groups", async (req, res) => {
-//   try {
-//     const groups = await groupCollection
-//       .find()
-//       .sort({ createdAt: -1 })
-//       .toArray();
-//     res.send(groups);
-//   } catch (err) {
-//     res
-//       .status(500)
-//       .send({ message: "Failed to fetch groups", error: err.message });
-//   }
-// });
+// Get All Groups
+app.get("/groups", async (req, res) => {
+  try {
+    const groups = await groupCollection
+      .find()
+      .sort({ createdAt: -1 })
+      .toArray();
+    res.send(groups);
+  } catch (err) {
+    res
+      .status(500)
+      .send({ message: "Failed to fetch groups", error: err.message });
+  }
+});
 
 // // Get Single Upcoming Event
 // app.get("/upcoming-event/:id", async (req, res) => {
