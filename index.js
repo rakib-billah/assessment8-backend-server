@@ -195,69 +195,69 @@ app.post("/groups/:id/join", async (req, res) => {
   }
 });
 
-// // Leave Event API (NEW)
-// app.post("/groups/:id/leave", async (req, res) => {
-//   try {
-//     const { email } = req.body;
-//     const groupId = req.params.id;
+// Leave Event API (NEW)
+app.post("/groups/:id/leave", async (req, res) => {
+  try {
+    const { email } = req.body;
+    const groupId = req.params.id;
 
-//     if (!email) {
-//       return res.status(400).send({ message: "Email is required" });
-//     }
+    if (!email) {
+      return res.status(400).send({ message: "Email is required" });
+    }
 
-//     const group = await groupCollection.findOne({
-//       _id: new ObjectId(groupId),
-//     });
+    const group = await groupCollection.findOne({
+      _id: new ObjectId(groupId),
+    });
 
-//     if (!group) {
-//       return res.status(404).send({ message: "Group not found" });
-//     }
+    if (!group) {
+      return res.status(404).send({ message: "Group not found" });
+    }
 
-//     if (group.userEmail === email) {
-//       return res.status(400).send({
-//         message: "Creator cannot leave their own group",
-//       });
-//     }
+    if (group.userEmail === email) {
+      return res.status(400).send({
+        message: "Creator cannot leave their own group",
+      });
+    }
 
-//     if (!group.members || !group.members.includes(email)) {
-//       return res.status(400).send({
-//         message: "You have not joined this group",
-//       });
-//     }
+    if (!group.members || !group.members.includes(email)) {
+      return res.status(400).send({
+        message: "You have not joined this group",
+      });
+    }
 
-//     const result = await groupCollection.updateOne(
-//       { _id: new ObjectId(groupId) },
-//       { $pull: { members: email } },
-//     );
+    const result = await groupCollection.updateOne(
+      { _id: new ObjectId(groupId) },
+      { $pull: { members: email } },
+    );
 
-//     res.send({
-//       success: true,
-//       message: "Left event successfully",
-//       result,
-//     });
-//   } catch (err) {
-//     res.status(500).send({
-//       message: "Failed to leave event",
-//       error: err.message,
-//     });
-//   }
-// });
+    res.send({
+      success: true,
+      message: "Left event successfully",
+      result,
+    });
+  } catch (err) {
+    res.status(500).send({
+      message: "Failed to leave event",
+      error: err.message,
+    });
+  }
+});
 
-// // Get Joined Groups
-// app.get("/joined-groups/:email", async (req, res) => {
-//   try {
-//     const groups = await groupCollection
-//       .find({ members: req.params.email })
-//       .sort({ createdAt: -1 })
-//       .toArray();
+// Get Joined Groups
+app.get("/joined-groups/:email", async (req, res) => {
+  try {
+    const groups = await groupCollection
+      .find({ members: req.params.email })
+      .sort({ createdAt: -1 })
+      .toArray();
 
-//     res.send(groups);
-//   } catch (err) {
-//     res
-//       .status(500)
-//       .send({ message: "Failed to fetch joined groups", error: err.message });
-//   }
-// });
+    res.send(groups);
+  } catch (err) {
+    res
+      .status(500)
+      .send({ message: "Failed to fetch joined groups", error: err.message });
+  }
+});
 
 // ---------------- Vercel এর জন্য এক্সপোর্ট ----------------
 
