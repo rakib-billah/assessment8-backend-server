@@ -143,20 +143,20 @@ app.put("/groups/:id", async (req, res) => {
   }
 });
 
-// // Delete Group
-// app.delete("/groups/:id", async (req, res) => {
-//   try {
-//     const result = await groupCollection.deleteOne({
-//       _id: new ObjectId(req.params.id),
-//     });
+// Delete Group
+app.delete("/groups/:id", async (req, res) => {
+  try {
+    const result = await groupCollection.deleteOne({
+      _id: new ObjectId(req.params.id),
+    });
 
-//     res.send(result);
-//   } catch (err) {
-//     res
-//       .status(500)
-//       .send({ message: "Failed to delete group", error: err.message });
-//   }
-// });
+    res.send(result);
+  } catch (err) {
+    res
+      .status(500)
+      .send({ message: "Failed to delete group", error: err.message });
+  }
+});
 
 // // Join Event API
 // app.post("/groups/:id/join", async (req, res) => {
