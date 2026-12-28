@@ -68,9 +68,9 @@ const verifyToken = async (req, res, next) => {
 
 // // ---------------- সব রাউটগুলো এখানে থাকবে ----------------
 
-// app.get("/", (req, res) => {
-//   res.send("Hello World from PH..");
-// });
+app.get("/", (req, res) => {
+  res.send("Hello World from PH..");
+});
 
 // // Create Group
 // app.post("/groups", verifyToken, async (req, res) => {
