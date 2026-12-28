@@ -158,42 +158,42 @@ app.delete("/groups/:id", async (req, res) => {
   }
 });
 
-// // Join Event API
-// app.post("/groups/:id/join", async (req, res) => {
-//   try {
-//     const { email } = req.body;
-//     const groupId = req.params.id;
+// Join Event API
+app.post("/groups/:id/join", async (req, res) => {
+  try {
+    const { email } = req.body;
+    const groupId = req.params.id;
 
-//     if (!email) return res.status(400).send({ message: "Email is required" });
+    if (!email) return res.status(400).send({ message: "Email is required" });
 
-//     const group = await groupCollection.findOne({
-//       _id: new ObjectId(groupId),
-//     });
+    const group = await groupCollection.findOne({
+      _id: new ObjectId(groupId),
+    });
 
-//     if (!group) return res.status(404).send({ message: "Group not found" });
+    if (!group) return res.status(404).send({ message: "Group not found" });
 
-//     if (group.userEmail === email) {
-//       return res
-//         .status(400)
-//         .send({ message: "You are the creator of this group" });
-//     }
+    if (group.userEmail === email) {
+      return res
+        .status(400)
+        .send({ message: "You are the creator of this group" });
+    }
 
-//     if (group.members && group.members.includes(email)) {
-//       return res
-//         .status(400)
-//         .send({ message: "You have already joined this group" });
-//     }
+    if (group.members && group.members.includes(email)) {
+      return res
+        .status(400)
+        .send({ message: "You have already joined this group" });
+    }
 
-//     const result = await groupCollection.updateOne(
-//       { _id: new ObjectId(groupId) },
-//       { $addToSet: { members: email } },
-//     );
+    const result = await groupCollection.updateOne(
+      { _id: new ObjectId(groupId) },
+      { $addToSet: { members: email } },
+    );
 
-//     res.send({ success: true, message: "Joined successfully", result });
-//   } catch (err) {
-//     res.status(500).send({ message: "Failed to join", error: err.message });
-//   }
-// });
+    res.send({ success: true, message: "Joined successfully", result });
+  } catch (err) {
+    res.status(500).send({ message: "Failed to join", error: err.message });
+  }
+});
 
 // // Leave Event API (NEW)
 // app.post("/groups/:id/leave", async (req, res) => {
