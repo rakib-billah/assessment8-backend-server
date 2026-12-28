@@ -29,42 +29,42 @@ async function connectToMongoDB() {
   }
 }
 
-// // একটি মিডলওয়্যার যা প্রতিটি রিকোয়েস্টের আগে ডাটাবেস কানেক্টেড কিনা নিশ্চিত করে
-// app.use(async (req, res, next) => {
-//   try {
-//     await connectToMongoDB();
-//     next();
-//   } catch (error) {
-//     res.status(500).json({ error: "Database connection failed" });
-//   }
-// });
+// একটি মিডলওয়্যার যা প্রতিটি রিকোয়েস্টের আগে ডাটাবেস কানেক্টেড কিনা নিশ্চিত করে
+app.use(async (req, res, next) => {
+  try {
+    await connectToMongoDB();
+    next();
+  } catch (error) {
+    res.status(500).json({ error: "Database connection failed" });
+  }
+});
 
-// // JWT middleware
-// const verifyToken = async (req, res, next) => {
-//   const authHeader = req.headers.authorization;
+// JWT middleware
+const verifyToken = async (req, res, next) => {
+  const authHeader = req.headers.authorization;
 
-//   if (!authHeader) {
-//     return res.status(401).send({ msg: "Unauthorized!" });
-//   }
+  if (!authHeader) {
+    return res.status(401).send({ msg: "Unauthorized!" });
+  }
 
-//   const token = authHeader.split(" ")[1];
+  const token = authHeader.split(" ")[1];
 
-//   if (!token) {
-//     return res.status(401).send({ msg: "Unauthorized!" });
-//   }
+  if (!token) {
+    return res.status(401).send({ msg: "Unauthorized!" });
+  }
 
-//   const JWKS = createRemoteJWKSet(
-//     new URL(`${process.env.CLIENT_URL}/api/auth/jwks`),
-//   );
+  const JWKS = createRemoteJWKSet(
+    new URL(`${process.env.CLIENT_URL}/api/auth/jwks`),
+  );
 
-//   try {
-//     const { payload } = await jwtVerify(token, JWKS);
+  try {
+    const { payload } = await jwtVerify(token, JWKS);
 
-//     next();
-//   } catch (error) {
-//     return res.status(500).send({ msg: "Server Error!" });
-//   }
-// };
+    next();
+  } catch (error) {
+    return res.status(500).send({ msg: "Server Error!" });
+  }
+};
 
 // // ---------------- সব রাউটগুলো এখানে থাকবে ----------------
 
